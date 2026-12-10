@@ -7,19 +7,23 @@
 <body> 
     <h1>Absurde Wortkombinationen. Guess them all!</h1>
 
-    <!--<img src="images/ziegelbock.png" alt="test" width="300"-->
-    <img id="puzzle-image" src="" alt="Shlakoblokun" width="300">
+    <p>Time: <span id="timer">0:00</span></p>
+    <button id="start">Start</button>
+
+<div id="game-area" class="hidden">
+    <img id="puzzle-image" src="" alt="Mashup animal" width="300">
     <div id="answer-blocks"></div>
     <div id="letter-pool"></div>
+    <button id="delete">Delete</button>
+    <button id="clear">Clear all</button>
+</div>
+
+<p id="feedback"></p>
 
     <p>Was ist das?</p>
 
-    <input type="text" id="guess">
-    <button id="check">Check</button>
     <button id="next">Next</button>
-     
-    <p id="feedback"></p>
-
     <script src="game.js"></script>
+
 </body>
 </html>
