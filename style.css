@@ -133,3 +133,70 @@ html {
   25% { transform: translateX(-8px); }
   75% { transform: translateX(8px); }
 }
+
+css
+#stickers {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.window {
+  position: relative;
+  z-index: 1;
+}
+
+.sticker {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+.sticker span {
+  display: block;
+  filter: drop-shadow(3px 3px 0 #ffb8d1);
+}
+
+.sticker span.boing {
+  animation: boing 0.6s;
+}
+
+@keyframes float {
+  from { transform: translateY(0) rotate(-6deg); }
+  to { transform: translateY(-24px) rotate(6deg); }
+}
+
+@keyframes boing {
+  0% { transform: scale(1) rotate(0deg); }
+  40% { transform: scale(1.5) rotate(20deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(139, 63, 90, 0.35);
+  z-index: 10;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-window {
+  max-width: 420px;
+  width: 100%;
+  text-align: left;
+}
+
+#modal-close {
+  padding: 2px 10px;
+  margin: 0;
+}

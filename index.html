@@ -9,14 +9,20 @@ html
   <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
 </head>
 <body>
+  <div id="stickers"></div>
   <div class="window">
     <div class="title-bar">
-      <span>ANIMAL-MASHUP.EXE</span>
+      <span>shlakoblokun.EXE</span>
       <span class="dots"><i></i><i></i><i></i></span>
     </div>
     <div class="window-body">
 
       <h1>Absurde Wortkombinationen. Guess them all!</h1>
+      <div class="menu">
+  <button id="help-button">How to play</button>
+  <button id="archive-button">Calendar</button>
+  <button id="suggest-button">Suggest</button>
+</div>
 
       <p>Time: <span id="timer">0:00</span></p>
       <button id="start">Start</button>
@@ -38,6 +44,16 @@ html
 
     </div>
   </div>
+
+  <div id="modal" class="modal hidden">
+  <div class="window modal-window">
+    <div class="title-bar">
+      <span id="modal-title"></span>
+      <button id="modal-close">X</button>
+    </div>
+    <div class="window-body" id="modal-body"></div>
+  </div>
+</div>
 
   <script src="game.js"></script>
 </body>

@@ -18,6 +18,13 @@ const gameArea = document.getElementById("game-area");
 const startButton = document.getElementById("start");
 const timerDisplay = document.getElementById("timer");
 const hintButton = document.getElementById("hint-button");
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modal-title");
+const modalBody = document.getElementById("modal-body");
+const modalClose = document.getElementById("modal-close");
+const helpButton = document.getElementById("help-button");
+const archiveButton = document.getElementById("archive-button");
+const suggestButton = document.getElementById("suggest-button");
 
 
 
@@ -156,6 +163,47 @@ function checkGuess() {
   }
 }
 
+function openModal(title, html) {
+  modalTitle.textContent = title;
+  modalBody.innerHTML = html;
+  modal.classList.remove("hidden");
+}
+
+function closeModal() {
+  modal.classList.add("hidden");
+}
+
+const stickerSymbols = ["🐱", "🐶", "🐰", "🦄", "🐸", "🦊", "🐼", "⭐", "🌸", "🍓", "☁️", "🐷","🌋", "🌈", "🍄", "🦋", "🍀", "🌙", "🔥", "💧", "⚡", "🎵", "🎨", "🎯", "🎲", "🎮", "🎹", "🎤", "🎧", "🎬", "🎭", "🎪", "🎨", "🎯", "🎳", "🏆", "🏅", "🥇", "🥈", "🥉"
+];
+
+function createStickers() {
+  const container = document.getElementById("stickers");
+  for (const symbol of stickerSymbols) {
+    const sticker = document.createElement("div");
+    sticker.className = "sticker";
+
+    const inner = document.createElement("span");
+    inner.textContent = symbol;
+    sticker.appendChild(inner);
+
+    sticker.style.left = Math.random() * 90 + "%";
+    sticker.style.top = Math.random() * 90 + "%";
+    sticker.style.fontSize = 28 + Math.random() * 28 + "px";
+    sticker.style.animationDuration = 4 + Math.random() * 4 + "s";
+    sticker.style.animationDelay = -Math.random() * 4 + "s";
+
+    sticker.addEventListener("pointerenter", function () {
+      inner.classList.add("boing");
+    });
+    inner.addEventListener("animationend", function () {
+      inner.classList.remove("boing");
+    });
+
+    container.appendChild(sticker);
+  }
+}
+
+createStickers();
 
 nextButton.addEventListener("click", function () {
   currentIndex = (currentIndex + 1) % puzzles.length;
@@ -167,6 +215,13 @@ deleteButton.addEventListener("click", removeLetter);
 clearButton.addEventListener("click", clearGuess);
 
 document.addEventListener("keydown", function (event) {
+
+  if (!modal.classList.contains("hidden")) {
+    if (event.key === "Escape") {
+      closeModal();
+    }
+    return;
+  }
   
   if (gameArea.classList.contains("hidden")) {
     return;
@@ -194,6 +249,36 @@ hintButton.addEventListener("click", function () {
   hintsUsed = hintsUsed + 1;
   currentGuess = answer.slice(0, hintsUsed) + currentGuess.slice(hintsUsed);
   updateBlocks();
+});
+
+helpButton.addEventListener("click", function () {
+  openModal(
+    "HOW-TO-PLAY.TXT",
+    "<p>Every picture is a mashup of two things, and it has a one-word name.</p>" +
+    "<ol>" +
+    "<li>Press <b>Start</b>. The picture appears and the timer runs.</li>" +
+    "<li>Find the word. Click the letters or type on your keyboard.</li>" +
+    "<li>Click a block to remove its letter.</li>" +
+    "<li>Stuck? <b>Hint</b> reveals the next letter, but it is counted.</li>" +
+    "</ol>" +
+    "<p>Faster and with fewer hints is better!</p>"
+  );
+});
+
+archiveButton.addEventListener("click", function () {
+  openModal("CALENDAR.EXE", "<p>Coming soon!</p>");
+});
+
+suggestButton.addEventListener("click", function () {
+  openModal("SUGGEST.EXE", "<p>Coming soon!</p>");
+});
+
+modalClose.addEventListener("click", closeModal);
+
+modal.addEventListener("click", function (event) {
+  if (event.target === modal) {
+    closeModal();
+  }
 });
 
 loadPuzzles();
