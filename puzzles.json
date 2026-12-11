@@ -1,4 +1,8 @@
 [
   { "image": "images/picture1.png", "answer": "ziegelbock" },
-  { "image": "images/picture2.png", "answer": "teekanninchen" }
+  { "image": "images/picture2.png", "answer": "teekanninchen" },
+  { "image": "images/picture3.png", "answer": "schuhu" },
+  { "image": "images/picture4.png", "answer": "baerlauch" },
+  { "image": "images/picture5.png", "answer": "schaffermilch" }
+
 ]

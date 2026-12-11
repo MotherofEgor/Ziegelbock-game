@@ -4,6 +4,7 @@ let currentGuess = "";
 let startTime = 0;
 let timerId = null;
 let solved = false;
+let hintsUsed = 0;
 
 
 const puzzleImage = document.getElementById("puzzle-image");
@@ -16,6 +17,7 @@ const clearButton = document.getElementById("clear");
 const gameArea = document.getElementById("game-area");
 const startButton = document.getElementById("start");
 const timerDisplay = document.getElementById("timer");
+const hintButton = document.getElementById("hint-button");
 
 
 
@@ -48,7 +50,15 @@ function addLetter(letter) {
 function updateBlocks() {
   const boxes = answerBlocks.children;
   for (let i = 0; i < boxes.length; i++) {
-    boxes[i].textContent = currentGuess[i] || "";
+    boxes[i].classList.toggle("revealed", i < hintsUsed);
+     const newLetter = currentGuess[i] || "";
+    if (newLetter && boxes[i].textContent !== newLetter) {
+      boxes[i].classList.add("pop");
+      setTimeout(function () {
+        boxes[i].classList.remove("pop");
+      }, 200);
+    }
+    boxes[i].textContent = newLetter;
   }
     checkGuess();
 }
@@ -68,11 +78,27 @@ function buildKeyboard() {
 }
 
 function removeLetter() {
-  currentGuess = currentGuess.slice(0, -1);
+  if (currentGuess.length > hintsUsed) {
+    currentGuess = currentGuess.slice(0, -1);
+    updateBlocks();
+  }
+}
+
+function removeLetterAt(index) {
+  if (index < hintsUsed) {
+    return;
+  }
+  currentGuess = currentGuess.slice(0, index) + currentGuess.slice(index + 1);
+  updateBlocks();
+}
+
+function clearGuess() {
+  currentGuess = puzzles[currentIndex].answer.slice(0, hintsUsed);
   updateBlocks();
 }
 
 function showPuzzle() {
+  hintsUsed = 0;
   solved = false;
   clearInterval(timerId);
   timerDisplay.textContent = "0:00";
@@ -86,15 +112,6 @@ function showPuzzle() {
   buildKeyboard();
 }
 
-function removeLetterAt(index) {
-  currentGuess = currentGuess.slice(0, index) + currentGuess.slice(index + 1);
-  updateBlocks();
-}
-
-function clearGuess() {
-  currentGuess = "";
-  updateBlocks();
-}
 
 function formatTime(ms) {
   const totalSeconds = Math.floor(ms / 1000);
@@ -126,12 +143,16 @@ function checkGuess() {
     if (!solved) {
       const time = stopTimer();
       solved = true;
-      feedback.textContent = "Correct! Time: " + formatTime(time);
+       feedback.textContent = "Correct! Time: " + formatTime(time) + " | Hints: " + hintsUsed;
     } else {
       feedback.textContent = "Correct!";
     }
   } else {
-    feedback.textContent = "Try again.";
+      feedback.textContent = "Try again.";
+    answerBlocks.classList.add("shake");
+    setTimeout(function () {
+      answerBlocks.classList.remove("shake");
+    }, 400);
   }
 }
 
@@ -163,6 +184,16 @@ startButton.addEventListener("click", function () {
   gameArea.classList.remove("hidden");
   startButton.classList.add("hidden");
   startTimer();
+});
+
+hintButton.addEventListener("click", function () {
+  const answer = puzzles[currentIndex].answer;
+  if (solved || hintsUsed >= answer.length - 1) {
+    return;
+  }
+  hintsUsed = hintsUsed + 1;
+  currentGuess = answer.slice(0, hintsUsed) + currentGuess.slice(hintsUsed);
+  updateBlocks();
 });
 
 loadPuzzles();

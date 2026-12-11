@@ -1,29 +1,44 @@
+html
 <!DOCTYPE html>
 <html>
 <head>
-    <title> Ziegelbock!</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ziegelbock!</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans&display=swap" rel="stylesheet">
 </head>
-<body> 
-    <h1>Absurde Wortkombinationen. Guess them all!</h1>
+<body>
+  <div class="window">
+    <div class="title-bar">
+      <span>ANIMAL-MASHUP.EXE</span>
+      <span class="dots"><i></i><i></i><i></i></span>
+    </div>
+    <div class="window-body">
 
-    <p>Time: <span id="timer">0:00</span></p>
-    <button id="start">Start</button>
+      <h1>Absurde Wortkombinationen. Guess them all!</h1>
 
-<div id="game-area" class="hidden">
-    <img id="puzzle-image" src="" alt="Mashup animal" width="300">
-    <div id="answer-blocks"></div>
-    <div id="letter-pool"></div>
-    <button id="delete">Delete</button>
-    <button id="clear">Clear all</button>
-</div>
+      <p>Time: <span id="timer">0:00</span></p>
+      <button id="start">Start</button>
 
-<p id="feedback"></p>
+      <div id="game-area" class="hidden">
+        <img id="puzzle-image" src="" alt="Mashup animal">
+        <div id="answer-blocks"></div>
+        <div id="letter-pool"></div>
+        <button id="delete">Delete</button>
+        <button id="clear">Clear all</button>
+        <button id="hint-button">Hint</button>
+      </div>
 
-    <p>Was ist das?</p>
+      <p id="feedback"></p>
 
-    <button id="next">Next</button>
-    <script src="game.js"></script>
+      <p>Was ist das?</p>
 
+      <button id="next">Next</button>
+
+    </div>
+  </div>
+
+  <script src="game.js"></script>
 </body>
 </html>
